@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>ইলম একাডেমি – অনলাইন আরবি কোচিং</title>
+<meta name="claude:search" content="অনলাইন আরবি ও ইসলামি কোচিং সেন্টারের অ্যাপ। হাদিস, ফিকহ, নাহু, সারফ ও আকিদা কোর্সে ভর্তি, বিকাশ/নগদে ফি জমা, কুইজ ও অ্যাডমিন প্যানেল আছে। সবুজ ও সাদা মোবাইল-ফ্রেন্ডলি ডিজাইন।">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8f5;--card:#fff;--tx:#17231b;--mu:#5d6b61;--pr:#1d6b45;--pt:#fff;--bd:#dbe4dc;--ok:#1d6b45;--wa:#b26a00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101712;--card:#18221b;--tx:#e8f0ea;--mu:#9bae a0;--mu:#9baea0;--pr:#4fbf83;--pt:#08140d;--bd:#2a3a2f;--ok:#4fbf83;--wa:#e0a040}}
+:root[data-theme="dark"]{--bg:#101712;--card:#18221b;--tx:#e8f0ea;--mu:#9baea0;--pr:#4fbf83;--pt:#08140d;--bd:#2a3a2f;--ok:#4fbf83;--wa:#e0a040}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans Bengali",system-ui,sans-serif;line-height:1.55;padding-bottom:76px}
+header{padding:18px 16px 6px}
+h1{margin:0;font-size:20px}
+.sub{color:var(--mu);font-size:13px}
+main{padding:8px 16px;max-width:640px;margin:auto}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:10px 0}
+.ar{font-family:"Noto Naskh Arabic","Traditional Arabic",serif;font-size:24px;color:var(--pr);direction:rtl;margin:0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tag{font-size:12px;border-radius:99px;padding:2px 10px;border:1px solid var(--bd);color:var(--mu)}
+.tag.ok{color:var(--ok);border-color:var(--ok)}.tag.wa{color:var(--wa);border-color:var(--wa)}
+button{font:inherit;border:0;border-radius:10px;padding:10px 14px;background:var(--pr);color:var(--pt);font-weight:600}
+button.g{background:transparent;color:var(--pr);border:1px solid var(--pr)}
+input,select{font:inherit;width:100%;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);margin:4px 0 10px}
+label{font-size:13px;color:var(--mu)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;background:none;color:var(--mu);border-radius:0;padding:14px 4px;font-size:13px}
+nav button.on{color:var(--pr);border-top:3px solid var(--pr)}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);color:var(--tx);border:1px solid var(--bd);margin:6px 0;font-weight:400}
+.opt.c{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--bg))}.opt.w{border-color:#c0392b}
+.box{background:var(--bg);border:1px dashed var(--pr);border-radius:10px;padding:10px;font-size:14px;margin:8px 0}
+</style>
+</head>
+<body>
+<header><h1>🕌 ইলম একাডেমি</h1><div class="sub">অনলাইনে আরবি ও ইসলামি ইলম শিখুন</div></header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script>
+var C=[
+{id:"hadith",t:"হাদিস",a:"الحديث",fee:800,tc:"মাওলানা আব্দুল্লাহ",sc:"শনি ও মঙ্গল, রাত ৯টা",q:[["হাদিসের মূল পাঠকে কী বলে?",["মতন","সনদ","রাবি"],0],["হাদিসের বর্ণনাকারীদের ধারাকে কী বলে?",["মতন","সনদ","খবর"],1]]},
+{id:"fiqh",t:"ফিকহ",a:"الفقه",fee:800,tc:"মুফতি ইউসুফ",sc:"রবি ও বুধ, রাত ৯টা",q:[["ফরজ ও ওয়াজিবের মধ্যে কোনটি অকাট্য দলিলে প্রমাণিত?",["ওয়াজিব","ফরজ","সুন্নত"],1],["ইসলামি আইনের মূল উৎস কয়টি (প্রধান)?",["৪টি","২টি","১০টি"],0]]},
+{id:"nahu",t:"নাহু",a:"النحو",fee:600,tc:"উস্তাদ হাসান",sc:"সোম ও বৃহস্পতি, রাত ৮টা",q:[["নাহু কী নিয়ে আলোচনা করে?",["শব্দের গঠন","বাক্যে শব্দের অবস্থান ও ই’রাব","বানান"],1],["ফায়িল (কর্তা) সাধারণত কোন হরকতে থাকে?",["রফা (পেশ)","নসব (জবর)","জার (জের)"],0]]},
+{id:"sarf",t:"সারফ",a:"الصرف",fee:600,tc:"উস্তাদ হাসান",sc:"মঙ্গল ও শুক্র, রাত ৮টা",q:[["সারফ কী নিয়ে আলোচনা করে?",["শব্দের রূপান্তর ও গঠন","বাক্যের অর্থ","হাদিসের সনদ"],0],["মাসদার অর্থ কী?",["ক্রিয়ামূল","কর্তা","সর্বনাম"],0]]},
+{id:"aqeedah",t:"আকিদা",a:"العقيدة",fee:500,tc:"মাওলানা আব্দুল্লাহ",sc:"শুক্র, বিকাল ৪টা",q:[["ঈমানের মৌলিক বিষয় কয়টি?",["৫টি","৭টি","৩টি"],1],["তাওহিদ অর্থ কী?",["আল্লাহর একত্ববাদ","নামাজ","যাকাত"],0]]}];
+var PAY={bkash:"01XXXXXXXXX (বিকাশ পার্সোনাল)",nagad:"01XXXXXXXXX (নগদ পার্সোনাল)"};
+var S={enr:[],tab:"home",pick:null,quiz:null,admin:false,lk:{},sc:{},at:{},dn:{},lang:"bn",cur:"BDT",ct:false,cert:null};
+var L={bn:["কোর্স","আমার ক্লাস","শিক্ষক","অ্যাডমিন"],en:["Courses","My Classes","Teacher","Admin"],ar:["الدورات","صفوفي","المعلم","الإدارة"]};
+var EN={hadith:"Hadith",fiqh:"Fiqh",nahu:"Nahw",sarf:"Sarf",aqeedah:"Aqeedah"};
+function nm2(c){return S.lang==="bn"?c.t:S.lang==="en"?EN[c.id]:c.a}
+function price(f){return S.cur==="USD"?"$ "+(f/110).toFixed(1):"৳ "+bn(f)}
+function lnk(id){var l=S.lk[id];return l&&/^https:\/\//.test(l)?'<a href="'+esc(l)+'" target="_blank" rel="noopener" style="color:var(--pr)">ক্লাসে যোগ দিন</a>':"লিংক শিক্ষক দেবেন"}
+try{var r=localStorage.getItem("ilm_enr");if(r)S.enr=JSON.parse(r)||[]}catch(e){}
+try{var x=localStorage.getItem("ilm_x");if(x){x=JSON.parse(x);S.lk=x.lk||{};S.sc=x.sc||{};S.at=x.at||{};S.dn=x.dn||{}}}catch(e){}
+function save(){try{localStorage.setItem("ilm_enr",JSON.stringify(S.enr));localStorage.setItem("ilm_x",JSON.stringify({lk:S.lk,sc:S.sc,at:S.at,dn:S.dn}))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function bn(n){return String(n).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯"[d]})}
+function cs(id){return C.filter(function(c){return c.id===id})[0]}
+function go(t){S.tab=t;S.pick=null;S.quiz=null;S.cert=null;draw()}
+function draw(){
+ var l=L[S.lang],T=[["home","📚",l[0]],["my","🎓",l[1]],["tch","👨‍🏫",l[2]],["admin","⚙️",l[3]]];document.documentElement.dir=S.lang==="ar"?"rtl":"ltr";
+ document.getElementById("nav").innerHTML=T.map(function(x){return '<button class="'+(S.tab===x[0]?"on":"")+'" onclick="go(\''+x[0]+'\')">'+x[1]+"<br>"+x[2]+"</button>"}).join("");
+ var h="";
+ if(S.tab==="home")h=S.pick?enrollForm():home();
+ else if(S.tab==="my")h=S.quiz?quiz():my();
+ else if(S.tab==="tch")h=tch();
+ else h=admin();
+ var tb='<div class="row" style="margin:6px 0"><select style="width:auto;margin:0" onchange="S.lang=this.value;draw()"><option value="bn"'+(S.lang==="bn"?" selected":"")+'>বাংলা</option><option value="en"'+(S.lang==="en"?" selected":"")+'>English</option><option value="ar"'+(S.lang==="ar"?" selected":"")+'>العربية</option></select><select style="width:auto;margin:0" onchange="S.cur=this.value;draw()"><option value="BDT"'+(S.cur==="BDT"?" selected":"")+'>৳ BDT</option><option value="USD"'+(S.cur==="USD"?" selected":"")+'>$ USD</option></select></div>';
+ document.getElementById("app").innerHTML=tb+h;
+}
+function home(){return C.map(function(c){return '<div class="card"><div class="row"><div><b>'+nm2(c)+'</b><div class="sub">'+c.tc+'</div></div><p class="ar">'+c.a+'</p></div><div class="sub">🗓 '+c.sc+'</div><div class="row" style="margin-top:10px"><b>'+price(c.fee)+' / মাস</b><button onclick="S.pick=\''+c.id+'\';draw()">ভর্তি হোন</button></div></div>'}).join("")}
+function enrollForm(){var c=cs(S.pick);
+ return '<div class="card"><b>'+c.t+' কোর্সে ভর্তি</b><div class="sub">ফি: ৳ '+bn(c.fee)+'</div>'+
+ '<label>আপনার নাম</label><input id="nm">'+
+ '<label>মোবাইল নম্বর</label><input id="ph" type="tel">'+
+ '<label>পেমেন্ট মাধ্যম</label><select id="md" onchange="sh()"><option value="bkash">বিকাশ</option><option value="nagad">নগদ</option></select>'+
+ '<div class="box" id="pi">'+PAY.bkash+'<br>উপরের নম্বরে সেন্ড মানি করে ট্রানজেকশন আইডি নিচে দিন।</div>'+
+ '<label>ট্রানজেকশন আইডি (TrxID)</label><input id="tx">'+
+ '<div id="er" class="sub" style="color:#c0392b"></div>'+
+ '<div class="row"><button class="g" onclick="go(\'home\')">বাতিল</button><button onclick="sub()">জমা দিন</button></div></div>'}
+function sh(){document.getElementById("pi").innerHTML=PAY[document.getElementById("md").value]+"<br>উপরের নম্বরে সেন্ড মানি করে ট্রানজেকশন আইডি নিচে দিন।"}
+function sub(){var n=nm.value.trim(),p=ph.value.trim(),t=tx.value.trim();
+ if(!n||!/^01\d{9}$/.test(p)||t.length<6){er.textContent="নাম, সঠিক ১১ ডিজিটের নম্বর ও ট্রানজেকশন আইডি দিন।";return}
+ S.enr.push({id:Date.now(),c:S.pick,n:n,p:p,m:md.value,t:t,s:"pending"});save();go("my")}
+function my(){if(S.cert)return cert();
+ if(!S.enr.length)return '<div class="card sub">এখনো কোনো কোর্সে ভর্তি হননি। “কোর্স” ট্যাব থেকে ভর্তি হোন।</div>';
+ return S.enr.map(function(e){var c=cs(e.c),ok=e.s==="approved";
+ return '<div class="card"><div class="row"><b>'+c.t+'</b><span class="tag '+(ok?"ok":"wa")+'">'+(ok?"সক্রিয়":"যাচাই চলছে")+'</span></div><div class="sub">'+esc(e.n)+" · TrxID: "+esc(e.t)+"</div>"+
+ (ok?'<div class="box">🗓 '+c.sc+'<br>🔗 '+lnk(c.id)+'<br>📊 কুইজ স্কোর: '+(S.sc[c.id]===undefined?"—":bn(S.sc[c.id])+"/"+bn(c.q.length))+'<br>✅ উপস্থিতি: '+bn(S.at[c.id]||0)+' দিন · পাঠ: '+bn(S.dn[c.id]||0)+'/৩</div><div style="height:8px;background:var(--bd);border-radius:9px;margin:8px 0"><div style="height:8px;width:'+Math.round((S.dn[c.id]||0)/3*100)+'%;background:var(--pr);border-radius:9px"></div></div><button class="g" onclick="S.at[\''+c.id+'\']=(S.at[\''+c.id+'\']||0)+1;save();draw()">আজ উপস্থিত</button> <button class="g" onclick="if((S.dn[\''+c.id+'\']||0)<3){S.dn[\''+c.id+'\']=(S.dn[\''+c.id+'\']||0)+1;save();draw()}">📺 পরের পাঠ দেখুন</button><br><br><button onclick="S.quiz={c:\''+c.id+'\',i:0,s:0,a:null};draw()">কুইজ দিন</button> '+(S.sc[c.id]===c.q.length?'<button class="g" onclick="S.cert='+e.id+';draw()">🏅 সার্টিফিকেট</button>':''):'<div class="sub" style="margin-top:6px">পেমেন্ট যাচাই হলে ক্লাস চালু হবে।</div>')+"</div>"}).join("")}
+function quiz(){var z=S.quiz,c=cs(z.c);
+ if(z.i>=c.q.length)return '<div class="card"><b>ফলাফল: '+bn(z.s)+" / "+bn(c.q.length)+'</b><br><br><button onclick="S.quiz=null;draw()">ফিরে যান</button></div>';
+ var q=c.q[z.i];
+ return '<div class="card"><div class="sub">'+c.t+" · প্রশ্ন "+bn(z.i+1)+"/"+bn(c.q.length)+'</div><p><b>'+q[0]+'</b></p>'+q[1].map(function(o,k){var cl=z.a===null?"":(k===q[2]?" c":(k===z.a?" w":""));return '<button class="opt'+cl+'" '+(z.a===null?'onclick="ans('+k+')"':"")+">"+o+"</button>"}).join("")+(z.a!==null?'<br><button onclick="S.quiz.i++;S.quiz.a=null;draw()">পরের প্রশ্ন</button>':"")+"</div>"}
+function ans(k){var z=S.quiz;z.a=k;if(k===cs(z.c).q[z.i][2])z.s++;if(z.i===cs(z.c).q.length-1){S.sc[z.c]=Math.max(S.sc[z.c]||0,z.s);save()}draw()}
+function admin(){
+ if(!S.admin)return '<div class="card"><b>অ্যাডমিন প্রবেশ</b><label>পিন (ডেমো: 1234)</label><input id="pn" type="password"><button onclick="if(pn.value===\'1234\'){S.admin=true;draw()}else{pn.value=\'\'}">প্রবেশ</button></div>';
+ var tot=S.enr.filter(function(e){return e.s==="approved"}).reduce(function(a,e){return a+cs(e.c).fee},0);
+ return '<div class="card"><div class="row"><div><div class="sub">মোট আয় (যাচাইকৃত)</div><b style="font-size:22px">৳ '+bn(tot)+'</b></div><div><div class="sub">মোট ছাত্র</div><b style="font-size:22px">'+bn(S.enr.length)+"</b></div></div></div>"+
+ (S.enr.length?S.enr.map(function(e){var c=cs(e.c);return '<div class="card"><div class="row"><b>'+esc(e.n)+'</b><span class="tag '+(e.s==="approved"?"ok":"wa")+'">'+(e.s==="approved"?"অনুমোদিত":"অপেক্ষমাণ")+'</span></div><div class="sub">'+c.t+" · "+esc(e.p)+"<br>"+(e.m==="bkash"?"বিকাশ":"নগদ")+" · "+esc(e.t)+" · ৳ "+bn(c.fee)+"</div>"+(e.s!=="approved"?'<button style="margin-top:8px" onclick="apv('+e.id+')">অনুমোদন করুন</button>':"")+"</div>"}).join(""):'<div class="card sub">কোনো ভর্তির আবেদন নেই।</div>')+'<button class="g" onclick="S.admin=false;draw()">লগআউট</button>'}
+function apv(id){S.enr.forEach(function(e){if(e.id===id)e.s="approved"});save();draw()}
+function tch(){
+ if(!S.ct)return '<div class="card"><b>শিক্ষক প্রবেশ</b><label>পিন (ডেমো: 5678)</label><input id="tp" type="password"><button onclick="if(tp.value===\'5678\'){S.ct=true;draw()}else{tp.value=\'\'}">প্রবেশ</button></div>';
+ return C.map(function(c){var n=S.enr.filter(function(e){return e.c===c.id&&e.s==="approved"}).length;
+ return '<div class="card"><div class="row"><b>'+c.t+'</b><span class="tag ok">'+bn(n)+' জন ছাত্র</span></div><label>লাইভ ক্লাস লিংক (https://)</label><input id="lk_'+c.id+'" value="'+esc(S.lk[c.id]||"")+'"><button onclick="S.lk[\''+c.id+'\']=document.getElementById(\'lk_'+c.id+'\').value.trim();save();draw()">সংরক্ষণ</button></div>'}).join("")+'<button class="g" onclick="S.ct=false;draw()">লগআউট</button>'}
+function cert(){var e=S.enr.filter(function(x){return x.id===S.cert})[0],c=cs(e.c);
+ return '<div class="card" style="text-align:center;border:3px double var(--pr);padding:24px"><p class="ar">بسم الله الرحمن الرحيم</p><div class="sub">সফলতার সনদ</div><h2 style="margin:10px 0">'+esc(e.n)+'</h2><div>'+c.t+' কোর্সের কুইজে পূর্ণ নম্বর পেয়েছেন</div><p class="ar">'+c.a+'</p><div class="sub">ইলম একাডেমি · '+new Date().toLocaleDateString("bn-BD")+'</div></div><button class="g" onclick="S.cert=null;draw()">ফিরে যান</button>'}
+draw();
+</script>
+</body>
+</html>
